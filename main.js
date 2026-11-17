@@ -178,7 +178,7 @@ const creativeWorks = {
     ]
   },
   photography: {
-    kicker: 'PHOTOGRAPHY / 04 WORKS',
+    kicker: 'PHOTOGRAPHY / 05 WORKS',
     title: '摄影',
     description: '记录不同时间、天气与场景中的光影变化，关注建筑、水岸与日常景物在瞬间形成的秩序和情绪。',
     points: [
@@ -190,7 +190,8 @@ const creativeWorks = {
       { src: 'assets/img/photo-bridge-night.jpg', caption: '江桥夜色', alt: '夜色中灯光映照的江桥' },
       { src: 'assets/img/photo-harbor-ship.jpg', caption: '港口泊船', alt: '海面上停泊的大型货船' },
       { src: 'assets/img/photo-sunset-bridge.jpg', caption: '落日桥影', alt: '落日逆光中的桥梁与水面' },
-      { src: 'assets/img/photo-plum-architecture.jpg', caption: '腊梅与古建', alt: '古建筑旁的腊梅树' }
+      { src: 'assets/img/photo-plum-architecture.jpg', caption: '腊梅与古建', alt: '古建筑旁的腊梅树' },
+      { src: 'assets/img/photo-calla-lily.jpg', caption: 'Calla Lily · 视觉海报', alt: '以马蹄莲为主题的视觉海报' }
     ]
   }
 };
@@ -221,7 +222,7 @@ function buildInfiniteTrack(images) {
   return track;
 }
 
-function createFolderCard(item, index, hidden = false) {
+function createFolderCard(item, index, total, hidden = false) {
   const card = document.createElement('button');
   card.type = 'button';
   card.className = 'folder-card';
@@ -243,7 +244,7 @@ function createFolderCard(item, index, hidden = false) {
   img.loading = 'lazy';
   const caption = document.createElement('span');
   caption.className = 'folder-caption';
-  caption.innerHTML = `<span>${item.image.caption}</span><span>${String(index + 1).padStart(2, '0')} / 06</span>`;
+  caption.innerHTML = `<span>${item.image.caption}</span><span>${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span>`;
   card.append(tab, img, caption);
   return card;
 }
@@ -263,7 +264,7 @@ function buildFolderTrack() {
   ];
   const track = document.createElement('div');
   track.className = 'folder-track';
-  const cards = items.map((item, index) => createFolderCard(item, index));
+  const cards = items.map((item, index) => createFolderCard(item, index, items.length));
   cards.forEach((card) => track.appendChild(card));
   cards.forEach((card) => {
     const clone = card.cloneNode(true);
