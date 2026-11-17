@@ -25,18 +25,22 @@ navLinks.forEach((link) => {
   link.classList.add('menu-ready');
 });
 
+function scrollToAbout() {
+  const target = document.querySelector('#about');
+  if (!target) return;
+  window.scrollTo({ top: target.offsetTop, behavior: reduceMotion ? 'auto' : 'smooth' });
+  history.replaceState(null, '', '#about');
+}
+
 heroEnterButton?.addEventListener('click', (event) => {
   event.preventDefault();
-  if (!document.body.classList.contains('hero-gated')) {
-    document.querySelector('#about')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-    return;
+  const wasGated = document.body.classList.contains('hero-gated');
+  if (wasGated) {
+    document.body.classList.remove('hero-gated');
+    heroEnterButton.setAttribute('aria-expanded', 'true');
   }
-
-  document.body.classList.remove('hero-gated');
-  heroEnterButton.setAttribute('aria-expanded', 'true');
-  requestAnimationFrame(() => {
-    document.querySelector('#about')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-  });
+  requestAnimationFrame(scrollToAbout);
+  requestAnimationFrame(() => requestAnimationFrame(scrollToAbout));
 });
 
 const heroTitle = document.querySelector('.hero-title');
