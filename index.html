@@ -3,357 +3,432 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="主立红的个人设计世界，收录空间设计作品、实践经历与校园故事。">
-  <meta name="theme-color" content="#fffbf0">
-  <title>主立红 · Welcome to my world</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="主立红的环境设计作品集，收录空间设计、平面影像、实践经历与校园故事。">
+  <meta name="theme-color" content="#ffffff">
+  <title>主立红 · ZHU LIHONG — 空间设计作品集</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="data.js" type="module"></script>
-  <script src="main.js" type="module"></script>
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#about">跳至正文</a>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="返回首页">
-      <span class="brand-mark" aria-hidden="true">ZL</span>
-      <span>ZHU LIHONG<small>PORTFOLIO / 2026</small></span>
-    </a>
-    <nav class="main-nav" aria-label="主导航">
-      <a href="#about" data-section="about" data-menu="ABOUT" aria-label="关于我">ABOUT</a>
-      <a href="#works" data-section="works" data-menu="WORKS" aria-label="作品">WORKS</a>
-      <a href="#creative" data-section="creative" data-menu="CREATIVE" aria-label="创作">CREATIVE</a>
-      <a href="#internship" data-section="internship" data-menu="INTERNSHIP" aria-label="实习">INTERNSHIP</a>
-      <a href="#campus" data-section="campus" data-menu="CAMPUS" aria-label="在校">CAMPUS</a>
-      <a href="#contact" data-section="contact" data-menu="CONTACT" aria-label="联系">CONTACT</a>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-arrow" viewBox="0 0 48 48"><path d="M7 24h32M27 12l12 12-12 12"/></symbol>
+    <symbol id="icon-circle-plus" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="M24 13v22M13 24h22"/></symbol>
+    <symbol id="icon-diagonal" viewBox="0 0 48 48"><path d="M12 36 36 12M16 12h20v20"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 48 48"><path d="m12 12 24 24M36 12 12 36"/></symbol>
+    <symbol id="icon-compass" viewBox="0 0 96 96"><circle cx="48" cy="48" r="35"/><path d="m60 31-8 21-21 12 8-24 21-9Z"/><path d="m39 40 13 12 8-21"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 96 96"><path d="M13 47c0-17 14-29 32-29s32 12 32 29-14 29-32 29c-6 0-12-1-17-4L13 82l5-20c-3-4-5-9-5-15Z"/><path d="M48 40c0-10 9-18 20-18 10 0 19 8 19 18s-9 18-19 18c-4 0-7-1-10-2l-9 6 2-11c-2-3-3-7-3-11Z"/><circle cx="34" cy="47" r="2"/><circle cx="45" cy="47" r="2"/><circle cx="56" cy="47" r="2"/></symbol>
+    <symbol id="icon-pen" viewBox="0 0 96 96"><path d="M22 14h34l14 14v54H22z"/><path d="M56 14v14h14"/><path d="M30 40h28M30 50h28M30 60h20"/><path d="m62 70 4-15 18-18 7 7-18 18-15 4z"/><path d="m66 55 7 7"/></symbol>
+    <symbol id="icon-share" viewBox="0 0 96 96"><path d="M8 42 88 12 66 88 48 62 8 42Z"/><path d="M88 12 48 62M48 62l18 26"/></symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <a class="header-logo" href="#home" aria-label="WORLD"><img src="assets/world-logo.svg" width="285" height="77" alt="WORLD"></a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a href="#about" data-section="about">关于我</a>
+      <a href="#works" data-section="works">空间作品</a>
+      <a href="#creative" data-section="creative">平面影像</a>
+      <a href="#experience" data-section="experience">实践经历</a>
+      <a href="#contact" data-section="contact">联系我</a>
     </nav>
-    <span class="header-stamp">HARBIN, CN</span>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+      <span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="menu-label">MENU</span>
+    </button>
   </header>
+  <div class="side-rail" aria-hidden="true"></div>
 
-  <main>
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="ambient-lights" aria-hidden="true">
-        <i class="ambient-light light-one"></i>
-        <i class="ambient-light light-two"></i>
-        <i class="ambient-light light-three"></i>
-        <i class="ambient-light light-four"></i>
-        <i class="ambient-light light-five"></i>
-      </div>
-      <div class="falling-leaves" aria-hidden="true">
-        <i class="falling-leaf" style="--leaf-x:8%;--leaf-delay:-3s;--leaf-duration:15s;--leaf-drift:80px;--leaf-scale:.8"></i>
-        <i class="falling-leaf" style="--leaf-x:23%;--leaf-delay:-11s;--leaf-duration:19s;--leaf-drift:-65px;--leaf-scale:1.1"></i>
-        <i class="falling-leaf" style="--leaf-x:39%;--leaf-delay:-7s;--leaf-duration:17s;--leaf-drift:95px;--leaf-scale:.65"></i>
-        <i class="falling-leaf" style="--leaf-x:57%;--leaf-delay:-15s;--leaf-duration:22s;--leaf-drift:-90px;--leaf-scale:.9"></i>
-        <i class="falling-leaf" style="--leaf-x:72%;--leaf-delay:-5s;--leaf-duration:18s;--leaf-drift:70px;--leaf-scale:.75"></i>
-        <i class="falling-leaf" style="--leaf-x:87%;--leaf-delay:-13s;--leaf-duration:20s;--leaf-drift:-75px;--leaf-scale:1"></i>
-        <i class="falling-leaf" style="--leaf-x:95%;--leaf-delay:-1s;--leaf-duration:16s;--leaf-drift:-45px;--leaf-scale:.55"></i>
-      </div>
-      <div class="hero-shape hero-shape-a" aria-hidden="true"></div>
-      <div class="hero-shape hero-shape-b" aria-hidden="true"></div>
-      <div class="registration-mark mark-one" aria-hidden="true">+</div>
-      <div class="registration-mark mark-two" aria-hidden="true">+</div>
-      <div class="hero-side-note" aria-hidden="true">SPACE · PEOPLE · STORIES</div>
-
-      <div class="hero-inner">
-        <h1 id="hero-title" class="hero-title riso-offset" data-text="Welcome to my world.">Welcome to my world.</h1>
-        <a class="button button-primary hero-button" href="#about">
-          <span>ENTER MY WORLD</span>
-          <span aria-hidden="true">↓</span>
-        </a>
-      </div>
-
-      <div class="hero-footer" aria-hidden="true">
-        <span>DESIGN PORTFOLIO</span>
-        <span class="hero-footer-line"></span>
-        <span>SCROLL TO EXPLORE</span>
-        <span>01 / 07</span>
-      </div>
-    </section>
-
-    <section class="section about-section" id="about" aria-labelledby="about-title">
-      <div class="section-shell">
-        <header class="section-heading reveal">
-          <div class="section-number">02 / 07</div>
+  <div class="menu-panel" id="site-menu" aria-hidden="true">
+    <div class="menu-grid">
+      <div class="menu-watermark" aria-hidden="true"><img src="assets/world-watermark.svg" alt=""></div>
+      <div class="menu-columns">
+        <section class="menu-column">
+          <a class="menu-heading" href="#about"><span>目录</span><span class="menu-heading-icon" aria-hidden="true"><svg><use href="#icon-arrow"/></svg></span></a>
+          <ol class="menu-index">
+            <li><a href="#about"><span>CHAPTER 1</span><strong>关于我</strong></a></li>
+            <li><a href="#works"><span>CHAPTER 2</span><strong>空间作品</strong></a></li>
+            <li><a href="#creative"><span>CHAPTER 3</span><strong>平面影像</strong></a></li>
+            <li><a href="#experience"><span>CHAPTER 4</span><strong>实践经历</strong></a></li>
+            <li><a href="#contact"><span>CHAPTER 5</span><strong>联系我</strong></a></li>
+          </ol>
+        </section>
+        <section class="menu-column">
+          <a class="menu-heading" href="#works"><span>空间作品</span><span class="menu-heading-icon" aria-hidden="true"><svg><use href="#icon-arrow"/></svg></span></a>
+          <ul class="menu-list">
+            <li><a href="#works"><span>WORK 1</span><strong>中华小厨</strong></a></li>
+            <li><a href="#works"><span>WORK 2</span><strong>D&amp;H 设计工作室</strong></a></li>
+            <li><a href="#works"><span>WORK 3</span><strong>白族非遗文化展馆</strong></a></li>
+            <li><a href="#works"><span>WORK 4</span><strong>俞卄咖啡馆</strong></a></li>
+            <li><a href="#works"><span>WORK 5</span><strong>锦岸风华</strong></a></li>
+            <li><a href="#works"><span>WORK 6</span><strong>玄黑 · 彩梦</strong></a></li>
+          </ul>
+        </section>
+        <section class="menu-column menu-contact">
           <div>
-            <p class="eyebrow">A LITTLE ABOUT ME</p>
-            <h2 id="about-title">认识我<span class="pink-period">.</span></h2>
-          </div>
-          <p class="section-note">BE CURIOUS.<br>STAY SINCERE.</p>
-        </header>
-
-        <div class="about-grid">
-          <div class="about-copy reveal">
-            <p class="about-lead">我相信，好的设计不仅被看见，<br>更应该<mark>被真实地感受到。</mark></p>
-            <p>环境设计的学习经历，让我习惯从人的行为与情绪出发，思考空间、光线和材质之间的关系。从餐饮空间到非遗展厅，我享受把抽象想法一步步变成可进入、可体验的场景。</p>
-            <p>课堂之外，我也喜欢组织活动、处理现场问题。那些沟通、协作与随机应变的时刻，让我对「为人而设计」有了更具体的理解。</p>
-            <div class="about-meta">
-              <div><span>EDUCATION</span><strong>哈尔滨商业大学</strong><small>环境设计 · 本科 · 2022—2026</small></div>
-              <div><span>TOOLKIT</span><strong>从想法到空间</strong><small>AutoCAD / SketchUp / Enscape / Photoshop</small></div>
-            </div>
-            <div class="ink-tags" aria-label="个人特质">
-              <span>SPACE</span><span>DETAIL</span><span>EMPATHY</span>
-            </div>
+            <a class="menu-heading" href="#contact"><span>联系我</span><span class="menu-heading-icon" aria-hidden="true"><svg><use href="#icon-arrow"/></svg></span></a>
+            <ul class="menu-contact-list">
+              <li><span>EMAIL</span><a href="mailto:2823979989@qq.com">2823979989@qq.com</a></li>
+              <li><span>PHONE</span><a href="tel:+8613805348315">138 0534 8315</a></li>
+              <li><span>WeXin</span><span class="menu-contact-value">Apr26_HONG</span></li>
+            </ul>
           </div>
 
-          <figure class="portrait-wrap reveal" tabindex="0" aria-label="主立红个人照片，鼠标悬停或点击可让照片清晰">
-            <div class="portrait-backdrop" aria-hidden="true"></div>
-            <div class="portrait-frame">
-              <img src="/assets/img/portrait.jpg" alt="主立红个人照片">
-              <span class="focus-corner focus-corner-a" aria-hidden="true"></span>
-              <span class="focus-corner focus-corner-b" aria-hidden="true"></span>
-            </div>
-            <figcaption>
-              <span class="focus-label"><i aria-hidden="true"></i> HOVER TO FOCUS</span>
-              <span>ME, OFF DUTY.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section works-section" id="works" aria-labelledby="works-title">
-      <div class="section-shell">
-        <header class="section-heading reveal">
-          <div class="section-number">03 / 07</div>
-          <div>
-            <p class="eyebrow">SELECTED WORKS</p>
-            <h2 id="works-title">作品合集<span class="pink-period">.</span></h2>
-          </div>
-          <p class="section-note">HOVER TO PREVIEW<br>CLICK TO READ MORE</p>
-        </header>
-
-        <div class="works-layout">
-          <div class="work-list" aria-label="作品列表">
-            <a class="work-row reveal" href="project.html?work=01" data-work="0">
-              <span class="work-index">01</span>
-              <span class="work-name"><strong>中华小厨</strong><small>餐饮空间设计 / INTERIOR</small></span>
-              <span class="work-year">2025</span><span class="work-arrow" aria-hidden="true">↗</span>
-              <img class="work-mobile-image" src="/assets/img/work01-cover.jpg" alt="中华小厨餐饮空间主图" loading="lazy">
-            </a>
-            <a class="work-row reveal" href="project.html?work=02" data-work="1">
-              <span class="work-index">02</span>
-              <span class="work-name"><strong>D&H 设计工作室</strong><small>办公空间设计 / WORKPLACE</small></span>
-              <span class="work-year">2025</span><span class="work-arrow" aria-hidden="true">↗</span>
-              <img class="work-mobile-image" src="/assets/img/work02-cover.jpg" alt="D&H设计工作室主图" loading="lazy">
-            </a>
-            <a class="work-row reveal" href="project.html?work=03" data-work="2">
-              <span class="work-index">03</span>
-              <span class="work-name"><strong>白族文化非遗展厅</strong><small>展示空间设计 / EXHIBITION</small></span>
-              <span class="work-year">2025</span><span class="work-arrow" aria-hidden="true">↗</span>
-              <img class="work-mobile-image" src="/assets/img/work03-cover.jpg" alt="白族文化非遗展厅主图" loading="lazy">
-            </a>
-            <a class="work-row reveal" href="project.html?work=04" data-work="3">
-              <span class="work-index">04</span>
-              <span class="work-name"><strong>俞卄咖啡馆</strong><small>建筑与空间设计 / ARCHITECTURE</small></span>
-              <span class="work-year">2025</span><span class="work-arrow" aria-hidden="true">↗</span>
-              <img class="work-mobile-image" src="/assets/img/work04-cover.jpg" alt="俞卄咖啡馆主图" loading="lazy">
-            </a>
-            <a class="work-row reveal" href="project.html?work=05" data-work="4">
-              <span class="work-index">05</span>
-              <span class="work-name"><strong>锦岸风华</strong><small>居住空间设计 / RESIDENTIAL</small></span>
-              <span class="work-year">2025</span><span class="work-arrow" aria-hidden="true">↗</span>
-              <img class="work-mobile-image" src="/assets/img/work05-cover.jpg" alt="锦岸风华居住空间主图" loading="lazy">
-            </a>
-            <a class="work-row reveal" href="project.html?work=06" data-work="5">
-              <span class="work-index">06</span>
-              <span class="work-name"><strong>玄黑 · 彩梦</strong><small>儿童沉浸式非遗体验馆 / IMMERSIVE</small></span>
-              <span class="work-year">2026</span><span class="work-arrow" aria-hidden="true">↗</span>
-              <img class="work-mobile-image" src="/assets/img/work06-cover.jpg" alt="玄黑彩梦儿童沉浸式非遗体验馆主图" loading="lazy">
-            </a>
-          </div>
-
-          <aside class="work-preview reveal" aria-label="作品主图预览">
-            <div class="preview-registration" aria-hidden="true">+</div>
-            <a class="preview-link" href="project.html?work=01" aria-label="查看中华小厨作品详情">
-              <img src="/assets/img/work01-cover.jpg" alt="中华小厨餐饮空间主图预览">
-              <span class="preview-cta">VIEW PROJECT ↗</span>
-            </a>
-            <div class="preview-caption"><span id="preview-number">01 / 06</span><span>MAIN VISUAL</span></div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="section creative-section" id="creative" aria-labelledby="creative-title">
-      <div class="section-shell">
-        <header class="section-heading reveal">
-          <div class="section-number">04 / 07</div>
-          <div>
-            <p class="eyebrow">POSTER & PHOTOGRAPHY</p>
-            <h2 id="creative-title">平面与影像<span class="pink-period">.</span></h2>
-          </div>
-          <p class="section-note">TWO WAYS<br>TO TELL STORIES.</p>
-        </header>
-
-        <div class="folder-reel reveal" aria-label="平面与影像文件夹轮播">
-          <div class="folder-reel-head">
-            <span>POSTER &amp; PHOTOGRAPHY / 07 FRAMES</span>
-            <span>HOVER TO PAUSE</span>
-          </div>
-          <div class="folder-window" id="creative-folder-reel"></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="creative-modal" id="creative-modal" role="dialog" aria-modal="true" aria-labelledby="creative-modal-title" hidden>
-      <div class="creative-modal-backdrop" data-creative-close aria-hidden="true"></div>
-      <div class="creative-modal-panel" role="document">
-        <button class="creative-close" type="button" data-creative-close aria-label="关闭详情">×</button>
-        <p class="eyebrow creative-modal-kicker" id="creative-modal-kicker"></p>
-        <h2 id="creative-modal-title"></h2>
-        <p class="creative-modal-description" id="creative-modal-description"></p>
-        <div class="creative-gallery" id="creative-modal-gallery"></div>
+        </section>
       </div>
     </div>
+    <div class="menu-brand" aria-hidden="true">
+      <strong>WOR<span class="menu-sep"></span>KS</strong>
+      <span class="menu-sub">空间 · 人 · 故事</span>
+    </div>
+    <div class="menu-figures" aria-hidden="true">
+      <img class="menu-figure figure-1" src="assets/img/menu-people-art.png" alt="">
+      <img class="menu-figure figure-2" src="assets/img/menu-writer-art.png" alt="">
+    </div>
+  </div>
 
-    <section class="section internship-section" id="internship" aria-labelledby="internship-title">
-      <div class="section-shell">
+  <div class="page-content">
+    <main>
+      <!-- 首屏 sticky 舞台：滚动时整屏（含左侧 WORLD 标）静止不动，等待第二屏上滑覆盖 -->
+      <div class="hero-stage">
+      <div class="hero-wordmark" aria-hidden="true"><img src="assets/kv-world.svg" alt=""></div>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <p class="hero-tagline">空间 · 人 · 故事</p>
+        <p class="hero-edition">PORTFOLIO / 2026<br>ENVIRONMENTAL DESIGN</p>
+        <h1 class="hero-title" id="hero-title"><span class="typing-text">welcome</span><i class="typing-caret" aria-hidden="true"></i></h1>
+        <p class="hero-english">SPACE · PEOPLE · STORIES</p>
+
+        <div class="hero-book" aria-hidden="true">
+          <div class="book-spine"></div>
+          <div class="book-cover">
+            <div class="book-tag">
+              <p class="book-tag-title">当设计从人出发</p>
+              <p class="book-tag-main"><mark>【空间策划】</mark></p>
+              <p class="book-tag-sub">空间设计<br>环境叙事<br>PORTFOLIO 2026</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-intro">
+          <i class="hero-intro-line" aria-hidden="true"></i>
+          <h2>主立红 / ZHU LIHONG</h2>
+          <p>关注行为、情绪与场所关系的空间设计者。</p>
+          <p>以策划梳理意图，以设计呈现场景——让每一处空间都回应真实的人。</p>
+        </div>
+        <a class="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><i></i></a>
+        <p class="hero-copyright">© 2026 ZHU LIHONG. All rights reserved.</p>
+      </section>
+      </div>
+
+      <!-- 第二屏起：z-index 更高的不透明卡片层，从视口底部上滑盖住首屏 -->
+      <div class="page-deck">
+      <section class="intro-section" id="about" aria-labelledby="intro-title">
+        <div class="section-label" aria-hidden="true">INTRODUCTION</div>
+        <svg class="thought-scribble" viewBox="0 0 388 262" fill="none" aria-hidden="true" focusable="false">
+          <path d="M138.472 156.459C130.53 181.914 106.039 201.318 79.4349 203.233C76.4111 203.45 73.0528 203.348 70.8093 201.31C67.0473 197.893 68.8353 191.636 71.5381 187.332C77.3029 178.152 86.0972 170.909 96.2136 167.01C102.74 164.494 112.791 165.406 113.431 172.369C113.702 175.324 111.934 178.048 110.142 180.413C94.6692 200.841 69.3625 215.425 43.9582 212.033C18.5536 208.641 -3.65401 183.174 1.84394 158.147C5.19815 142.878 17.4216 130.887 31.0911 123.296C47.2786 114.306 66.1882 110.295 84.6323 111.938C89.4137 112.364 95.5086 114.763 95.025 119.538C94.8061 121.701 93.166 123.441 91.4444 124.769C78.3772 134.848 55.9645 127.033 52.0021 111.015C48.5294 96.976 57.6334 82.9356 67.9247 72.7718C98.096 42.9745 143.171 29.0778 184.888 36.7116C197.736 39.0626 212.092 45.2162 215.211 57.896C218.513 71.3192 207.278 83.865 195.772 91.5309C178.585 102.982 154.55 109.637 138.013 97.2662C122.164 85.4094 121.276 60.4093 131.688 43.5781C142.1 26.7469 160.711 16.7761 179.35 10.1094C205.82 0.641433 235.904 -3.49827 261.608 7.88406C277.316 14.84 291.449 30.1129 289.281 47.151C286.424 69.6113 258.846 79.4241 236.205 78.888C234.168 78.8398 232.008 78.708 230.335 77.5453C224.948 73.8002 229.88 65.415 235.171 61.5347C258.26 44.6004 288.194 37.2939 316.491 41.6862C321.309 42.4339 326.21 43.5608 330.236 46.3095C338.76 52.129 341.261 64.1963 338.355 74.0981C335.449 83.9996 328.209 92.0362 320.426 98.8144C307.836 109.779 293.236 118.43 277.569 124.206C272.14 126.207 265.441 127.66 261.061 123.878C253.194 117.084 262.314 104.614 271.414 99.5889C293.195 87.5628 318.577 82.1559 343.37 84.2607C357.459 85.4568 372.481 89.7658 380.852 101.159C394.873 120.241 382.84 147.989 365.525 164.141C342.264 185.839 309.779 197.31 278.047 195.031M278.047 195.031C263.546 193.989 245.414 184.33 249.206 170.299C252.121 159.514 265.792 156.457 276.958 156.013C281.147 155.846 285.657 155.859 289.097 158.253C299.062 165.189 287.693 187.658 278.047 195.031ZM278.047 195.031C248.777 217.403 236.008 228.892 203.661 238.679C188.166 243.366 153.011 246.763 131.73 239.53C116.189 234.247 103.574 224.042 107.269 208.053C109.46 198.575 116.898 191.207 124.783 185.506C133.278 179.364 149.591 177.816 150.238 188.278C150.502 192.535 147.402 196.187 144.406 199.224C133.091 210.69 120.396 220.794 106.682 229.248C99.0243 233.969 90.6383 238.287 81.6416 238.35C65.5953 238.461 51.9779 224.14 48.9322 208.39C45.8863 192.639 51.4628 176.321 59.9087 162.681C79.5655 130.933 112.38 113.901 149.713 112.834C161.997 112.483 179.773 111.727 185 122.846C189.077 131.519 185.586 142.412 178.573 148.945C171.559 155.478 161.781 158.266 152.228 159.056C147.127 159.477 141.359 159.134 137.869 155.391C132.379 149.502 136.177 139.9 140.947 133.414C153.121 116.863 170.485 104.186 189.96 97.6286C201.446 93.7615 214.149 92.0315 225.633 95.903C237.118 99.7748 246.895 110.286 247.103 122.401C247.296 133.659 239.742 143.424 232.234 151.817C212.862 173.475 173.775 213.467 157.833 189.173C145.974 171.102 181.047 149.582 202.58 147.659C209.086 147.077 218.208 147.148 222.814 157.513C228.372 170.02 212.134 196.362 198.234 204.425C184.235 212.547 177.966 202.098 177.521 199.422C173.32 174.131 185.818 146.875 207.726 133.55C229.635 120.224 259.591 121.656 280.127 137.012C286.231 141.576 291.874 148.094 291.685 155.711C291.494 163.363 285.552 169.541 279.639 174.405C268.355 183.688 255.697 191.298 242.206 196.912C236.571 199.257 229.455 201.037 224.88 196.998C218.609 191.462 223.111 181.11 228.596 174.794C250.272 149.834 283.711 135.551 316.737 137.148C325.245 137.56 334.812 139.675 339.159 146.999C345.938 158.422 335.369 172.081 325.507 180.983C294.397 209.065 262.045 235.772 228.576 261" stroke="#E7E7E7" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
         <header class="section-heading reveal">
-          <div class="section-number">05 / 07</div>
-          <div>
-            <p class="eyebrow">LEARNING BY DOING</p>
-            <h2 id="internship-title">实习经历<span class="pink-period">.</span></h2>
-          </div>
-          <p class="section-note">FROM PAPER<br>TO REAL LIFE.</p>
+          <p class="eyebrow">关于设计，我是这样想的。</p>
+          <h2 id="intro-title">设计的起点，<br>始终是人。</h2>
         </header>
-
-        <div class="experience-layout">
-          <div class="experience-intro reveal">
-            <p>把图纸放进真实现场，<br>也把反馈带回设计。</p>
-            <div class="big-stat"><strong>100<span>+</span></strong><small>累计设计出图 / 张</small></div>
-            <div class="halftone-block" aria-hidden="true"></div>
+        <div class="intro-scene reveal">
+          <div class="intro-figure" aria-hidden="true">
+            <img class="designer-line" src="assets/intro-illustration.png" alt="" draggable="false">
           </div>
-
-          <div class="timeline">
-            <article class="experience-item reveal">
-              <div class="experience-date"><time>2026.01 — 2026.03</time><span>01</span></div>
-              <div class="experience-body">
-                <p class="experience-role">室内设计师助理</p>
-                <h3>德州乾艺装饰材料有限公司</h3>
-                <ul>
-                  <li>参与方案设计与效果图制作，运用 SketchUp、Enscape、CAD 累计出图 100 余张。</li>
-                  <li>结合客户预算与材料工艺提出设计建议，持续评估并优化方案。</li>
-                  <li>跟进项目进展，协助处理设计与施工中的衔接问题。</li>
-                </ul>
-              </div>
-            </article>
-            <article class="experience-item reveal">
-              <div class="experience-date"><time>2025.01</time><span>02</span></div>
-              <div class="experience-body">
-                <p class="experience-role">室内设计师助理</p>
-                <h3>同轩装修装饰工程有限公司</h3>
-                <ul>
-                  <li>协助设计师理解并整理客户需求，参与方案设计及效果图制作。</li>
-                  <li>从可实施性出发协助评估方案，提出调整与优化建议。</li>
-                  <li>在协作中跟进项目进度，保障设计表达与最终效果一致。</li>
-                </ul>
-              </div>
-            </article>
+          <div class="intro-thoughts">
+            <div class="thought thought-left"><span>空间是承载</span><strong>叙述的容器</strong></div>
+            <div class="thought thought-top"><span>海报是浓缩的</span><strong>时间与情绪</strong></div>
+            <div class="thought thought-right"><span>策划始于</span><strong>对人的观察</strong></div>
           </div>
+        </div>
+        <p class="intro-note reveal">BE CURIOUS. STAY SINCERE.<br>保持好奇，保持真诚。</p>
+      </section>
+
+      <section class="about-section" aria-labelledby="about-title">
+        <header class="section-heading reveal">
+          <p class="eyebrow">DESIGN / PLANNING / NARRATIVE</p>
+          <h2 id="about-title">当设计从人出发……</h2>
+        </header>
+        <div class="about-illustration reveal" aria-hidden="true">
+          <svg viewBox="0 0 1252 500" fill="none" aria-hidden="true">
+            <defs><clipPath id="__lottie_element_2"><rect width="1252" height="500" x="0" y="0"></rect></clipPath></defs><g clip-path="url(#__lottie_element_2)"><g transform="matrix(1,0,0,1,626,250)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:1" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M-626.0980224609375,201.3350067138672 C-626.0980224609375,201.3350067138672 53.30699920654297,201.3350067138672 53.30699920654297,201.3350067138672"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:2" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M484.0060119628906,201.3350067138672 C484.0060119628906,201.3350067138672 626.0980224609375,201.3350067138672 626.0980224609375,201.3350067138672"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:3" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M251.66799926757812,201.3350067138672 C251.66799926757812,201.3350067138672 294.9020080566406,201.3350067138672 294.9020080566406,201.3350067138672"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:4" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M166.1280059814453,-53.236000061035156 C171.1750030517578,-49.84600067138672 171.90199279785156,-42.229000091552734 169.06100463867188,-36.854000091552734 C166.22000122070312,-31.479000091552734 160.7550048828125,-28.006999969482422 155.20799255371094,-25.520000457763672 C149.66099548339844,-23.033000946044922 143.75599670410156,-21.256000518798828 138.60699462890625,-18.023000717163086 C133.45799255371094,-14.789999961853027 129.00100708007812,-9.663999557495117 128.58399963378906,-3.5989999771118164"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:5" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M120.14399719238281,-5.270999908447266 C115.18099975585938,-18.874000549316406 114.89199829101562,-34.61600112915039 121.625,-47.43600082397461 C128.35800170898438,-60.25600051879883 142.80499267578125,-69.30000305175781 158.48599243164062,-67.73100280761719 C168.92799377441406,-67.11299896240234 178.30999755859375,-60.029998779296875 183.41900634765625,-50.90299987792969 C188.5279998779297,-41.7760009765625 189.78700256347656,-30.89299964904785 188.8419952392578,-20.47599983215332 C187.89700317382812,-10.059000015258789 184.8769989013672,5.557000160217285 174.83599853515625,17.836000442504883"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:6" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M126.72699737548828,70.8949966430664 C131.47999572753906,77.10399627685547 137.15699768066406,82.60399627685547 143.51400756835938,87.15699768066406 C143.51400756835938,87.15699768066406 154.45799255371094,72.73400115966797 154.45799255371094,72.73400115966797 C154.45799255371094,72.73400115966797 164.43299865722656,87.54199981689453 164.43299865722656,87.54199981689453 C164.43299865722656,87.54199981689453 173.1320037841797,81.77999877929688 180.75100708007812,71.91500091552734"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:7" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M142.28799438476562,195.66600036621094 C127.73699951171875,189.7480010986328 112.25,186.13600158691406 96.58200073242188,185.00599670410156"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:8" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M147.03199768066406,212.51499938964844 C119.61699676513672,222.7740020751953 87.04199981689453,226.82899475097656 58.29499816894531,221.30999755859375"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:9" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M172.177001953125,197.16099548339844 C185.70599365234375,189.468994140625 203.13800048828125,182.125 218.43600463867188,179.26199340820312"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:10" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M248.26100158691406,211.14500427246094 C226.75900268554688,218.8979949951172 204.01699829101562,223.2030029296875 181.16900634765625,223.8470001220703"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:11" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M142.28799438476562,195.66600036621094 C148.3209991455078,194.13800048828125 159.9530029296875,192.44200134277344 164.51800537109375,192.99000549316406 C168.6750030517578,193.48899841308594 180.66000366210938,203.97500610351562 179.93099975585938,209.697998046875 C179.56700134277344,212.55299377441406 177.5780029296875,212.63800048828125 172.72799682617188,212.2220001220703 C172.72799682617188,212.2220001220703 171.54299926757812,214.17599487304688 168.59500122070312,214.9759979248047 C165.2270050048828,215.88999938964844 161.48399353027344,213.552001953125 159.156005859375,213.5240020751953 C154.0229949951172,213.46299743652344 151.81900024414062,214.3679962158203 147.03199768066406,212.51499938964844"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:12" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M418.7149963378906,-13.322999954223633 C421.5190124511719,-27.773000717163086 420.1449890136719,-43.70000076293945 411.5769958496094,-55.66899871826172 C403.0090026855469,-67.63800048828125 391.44500732421875,-69.23600006103516 379.875,-67.11499786376953 C366.0459899902344,-64.58000183105469 356.7699890136719,-53.33100128173828 354.3559875488281,-42.83300018310547 C351.9419860839844,-32.334999084472656 351.406005859375,-21.38800048828125 353.6180114746094,-10.656999588012695"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:13" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M356.00201416015625,-0.5270000100135803 C360.0530090332031,15.190999984741211 373.1029968261719,26.9950008392334 386.3970031738281,26.9950008392334 C406.864013671875,26.9950008392334 414.3810119628906,3.934000015258789 414.3810119628906,3.934000015258789"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:14" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M376.31298828125,31.48699951171875 C375.1050109863281,37.630001068115234 373.89599609375,43.770999908447266 372.68798828125,49.91400146484375"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:15" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M398.7510070800781,31.48699951171875 C400.34100341796875,37.05699920654297 401.9309997558594,42.62699890136719 403.52099609375,48.196998596191406"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:16" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M368.8489990234375,55.70800018310547 C375.8970031738281,62.25699996948242 382.9460144042969,68.80599975585938 389.9939880371094,75.3550033569336 C396.3479919433594,67.10600280761719 402.7030029296875,58.858001708984375 409.0570068359375,50.60900115966797"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:17" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M350.52801513671875,53.891998291015625 C312.1130065917969,72.99800109863281 294.8919982910156,159.96600341796875 294.9020080566406,201.3350067138672"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:18" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M425.97100830078125,51.02899932861328 C448.1820068359375,64.73500061035156 463.1700134277344,88.13400268554688 471.28900146484375,112.93800354003906 C482.8699951171875,148.3179931640625 484.0060119628906,201.3350067138672 484.0060119628906,201.3350067138672"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:19" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M335.3760070800781,-25.648000717163086 C338.9119873046875,-21.906999588012695 344.3070068359375,-20.336999893188477 349.45098876953125,-20.525999069213867 C354.5950012207031,-20.71500015258789 359.5509948730469,-22.482999801635742 364.2489929199219,-24.584999084472656 C374.739990234375,-29.27899932861328 384.4309997558594,-35.75199890136719 393.5169982910156,-43.82400131225586 C404.09100341796875,-33.06999969482422 421.3630065917969,-29.554000854492188 435.29901123046875,-35.319000244140625"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:20" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M125.822998046875,7.421999931335449 C128.58399963378906,15.081000328063965 135.66900634765625,22.28499984741211 143.3990020751953,25.70599937438965 C150.81100463867188,28.98699951171875 156.8300018310547,29.091999053955078 164.0989990234375,25.503999710083008"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:21" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M140.5279998779297,31.48699951171875 C139.91900634765625,39.76900100708008 138.177001953125,47.965999603271484 135.66900634765625,56.08300018310547 C141.64100646972656,59.92900085449219 147.61300659179688,63.7760009765625 153.93499755859375,67.69400024414062 C153.93499755859375,67.69400024414062 174.86000061035156,57.17599868774414 174.86000061035156,57.17599868774414 C173.13900756835938,48.47100067138672 172.4340057373047,41.33399963378906 170.71299743652344,32.62900161743164"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:22" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M121.3740005493164,60.57699966430664 C87.34100341796875,72.99700164794922 58.874000549316406,148.45799255371094 53.30799865722656,201.3350067138672"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:23" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M187.35400390625,60.625 C223.0449981689453,75.38200378417969 252.7830047607422,145.12100219726562 251.66799926757812,201.3350067138672"></path></g></g><g transform="matrix(1,0,0,1,626,250)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:24" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M38.262001037597656,-156.01600646972656 C33.96099853515625,-142.22799682617188 20.697999954223633,-131.7169952392578 6.291999816894531,-130.67999267578125 C4.65500020980835,-130.56199645996094 2.8359999656677246,-130.61700439453125 1.621000051498413,-131.7209930419922 C-0.41600000858306885,-133.57200622558594 0.5519999861717224,-136.96200561523438 2.0160000324249268,-139.29299926757812 C5.138000011444092,-144.26600646972656 9.899999618530273,-148.18899536132812 15.378000259399414,-150.30099487304688 C18.91200065612793,-151.66400146484375 24.354999542236328,-151.1699981689453 24.70199966430664,-147.3979949951172 C24.849000930786133,-145.7969970703125 23.891000747680664,-144.3209991455078 22.92099952697754,-143.0399932861328 C14.541999816894531,-131.97500610351562 0.8379999995231628,-124.07599639892578 -12.918999671936035,-125.91300201416016 C-26.676000595092773,-127.75 -38.70199966430664,-141.5449981689453 -35.724998474121094,-155.1009979248047 C-33.909000396728516,-163.3719940185547 -27.288999557495117,-169.86700439453125 -19.886999130249023,-173.97900390625 C-11.121000289916992,-178.84800720214844 -0.8809999823570251,-181.02099609375 9.107000350952148,-180.13099670410156 C11.696000099182129,-179.89999389648438 14.996999740600586,-178.60000610351562 14.734999656677246,-176.01400756835938 C14.616000175476074,-174.8419952392578 13.727999687194824,-173.89999389648438 12.795999526977539,-173.18099975585938 C5.71999979019165,-167.7209930419922 -6.416999816894531,-171.9550018310547 -8.562999725341797,-180.63099670410156 C-10.444000244140625,-188.23599243164062 -5.513999938964844,-195.84100341796875 0.05900000035762787,-201.3459930419922 C16.39699935913086,-217.48599243164062 40.749000549316406,-224.68600463867188 63.39699935913086,-220.87899780273438 C70.11799621582031,-219.74899291992188 74.37300109863281,-216.97300720214844 76.06199645996094,-210.10499572753906 C77.8499984741211,-202.83399963378906 71.76699829101562,-196.03799438476562 65.53600311279297,-191.88600158691406 C56.229000091552734,-185.68299865722656 43.2130012512207,-182.07899475097656 34.257999420166016,-188.77999877929688 C25.674999237060547,-195.20199584960938 28.950000762939453,-208.04200744628906 34.5880012512207,-217.15899658203125 C40.22600173950195,-226.2760009765625 50.30500030517578,-231.677001953125 60.39799880981445,-235.28799438476562 C74.73200225830078,-240.41600036621094 91.02300262451172,-242.6580047607422 104.94200134277344,-236.4929962158203 C113.447998046875,-232.72500610351562 121.10199737548828,-224.4530029296875 119.9280014038086,-215.2239990234375 C118.38099670410156,-203.05799865722656 103.44599914550781,-197.7429962158203 91.18599700927734,-198.0330047607422 C90.08300018310547,-198.0590057373047 88.91300201416016,-198.1300048828125 88.00700378417969,-198.75999450683594 C85.08999633789062,-200.78799438476562 87.76100158691406,-205.33099365234375 90.6259994506836,-207.43299865722656 C103.12899780273438,-216.6060028076172 119.33899688720703,-220.56300354003906 134.66200256347656,-218.1840057373047 C137.27099609375,-217.7790069580078 139.9250030517578,-217.16900634765625 142.10499572753906,-215.67999267578125 C146.7209930419922,-212.5279998779297 148.0760040283203,-205.99099731445312 146.5019989013672,-200.6280059814453 C144.92799377441406,-195.26499938964844 141.0070037841797,-190.91200256347656 136.79299926757812,-187.24000549316406 C129.97500610351562,-181.30099487304688 122.06900024414062,-176.61500549316406 113.58499908447266,-173.48599243164062 C110.6449966430664,-172.40199279785156 107.01799774169922,-171.61599731445312 104.64600372314453,-173.66400146484375 C100.38600158691406,-177.343994140625 105.3239974975586,-184.09800720214844 110.25199890136719,-186.82000732421875 C122.0469970703125,-193.33399963378906 135.79100036621094,-196.26300048828125 149.2169952392578,-195.1230010986328 C156.8470001220703,-194.47500610351562 164.98199462890625,-192.14100646972656 169.51499938964844,-185.97000122070312 C177.10699462890625,-175.63400268554688 170.5919952392578,-160.60299682617188 161.21499633789062,-151.85400390625 C148.61900329589844,-140.1009979248047 131.02699279785156,-133.88800048828125 113.84400177001953,-135.1230010986328 C105.99199676513672,-135.68699645996094 96.1719970703125,-140.91900634765625 98.22599792480469,-148.5189971923828 C99.80400085449219,-154.36099243164062 107.20700073242188,-156.01699829101562 113.25399780273438,-156.2570037841797 C115.52200317382812,-156.3470001220703 117.96499633789062,-156.34100341796875 119.8280029296875,-155.04400634765625 C125.2239990234375,-151.28700256347656 119.06800079345703,-139.11700439453125 113.84400177001953,-135.1230010986328 C97.99400329589844,-123.00499725341797 91.08000183105469,-116.78099822998047 73.56300354003906,-111.4800033569336 C65.1729965209961,-108.94100189208984 47.46799850463867,-105.04399871826172 35.944000244140625,-108.96199798583984 C27.527999877929688,-111.822998046875 20.69700050354004,-117.35099792480469 22.697999954223633,-126.01200103759766 C23.884000778198242,-131.14599609375 27.91200065612793,-135.13600158691406 32.18199920654297,-138.2239990234375 C36.78200149536133,-141.55099487304688 44.31100082397461,-142.69200134277344 45.356998443603516,-137.11199951171875 C45.85599899291992,-134.45199584960938 44.00699996948242,-132.16099548339844 42.80799865722656,-130.79400634765625 C37.055999755859375,-124.23400115966797 32.277000427246094,-120.81800079345703 23.07699966430664,-115.71900177001953 C18.81599998474121,-113.35700225830078 12.359000205993652,-111.69200134277344 7.486999988555908,-111.65799713134766 C-1.2020000219345093,-111.5979995727539 -8.57699966430664,-119.3550033569336 -10.22599983215332,-127.88700103759766 C-11.875,-136.41900634765625 -8.854999542236328,-145.2570037841797 -4.2820000648498535,-152.64599609375 C6.36299991607666,-169.84300231933594 24.132999420166016,-179.0679931640625 44.3489990234375,-179.64599609375 C51.000999450683594,-179.83599853515625 60.62699890136719,-180.24600219726562 63.457000732421875,-174.22300720214844 C65.66500091552734,-169.52499389648438 63.775001525878906,-163.625 59.97700119018555,-160.08599853515625 C56.17900085449219,-156.5469970703125 50.88399887084961,-155.03700256347656 45.71099853515625,-154.60899353027344 C42.94900131225586,-154.38099670410156 39.82500076293945,-154.5659942626953 37.935001373291016,-156.593994140625 C34.96200180053711,-159.78399658203125 37.01900100708008,-164.98500061035156 39.60200119018555,-168.4980010986328 C46.194000244140625,-177.46299743652344 55.59700012207031,-184.3300018310547 66.14299774169922,-187.8820037841797 C72.36299896240234,-189.9770050048828 79.24199676513672,-190.91400146484375 85.46099853515625,-188.81700134277344 C91.68000030517578,-186.72000122070312 96.9739990234375,-181.0260009765625 97.08699798583984,-174.46400451660156 C97.19200134277344,-168.36599731445312 93.10099792480469,-163.0760040283203 89.03600311279297,-158.52999877929688 C78.54499816894531,-146.7989959716797 57.37900161743164,-125.13600158691406 48.74599838256836,-138.2949981689453 C42.32400131225586,-148.08399963378906 61.31700134277344,-159.74099731445312 72.97799682617188,-160.7830047607422 C76.5009994506836,-161.09800720214844 81.44000244140625,-161.0590057373047 83.93399810791016,-155.44500732421875 C86.94400024414062,-148.6699981689453 78.1510009765625,-134.40199279785156 70.6240005493164,-130.03399658203125 C63.042999267578125,-125.63500213623047 59.64899826049805,-131.2949981689453 59.40800094604492,-132.74400329589844 C57.132999420166016,-146.44400024414062 63.900001525878906,-161.20700073242188 75.76399993896484,-168.4250030517578 C87.62799835205078,-175.64300537109375 103.8489990234375,-174.86700439453125 114.97000122070312,-166.5489959716797 C118.2750015258789,-164.07699584960938 121.33100128173828,-160.5469970703125 121.22899627685547,-156.42100524902344 C121.1259994506836,-152.2760009765625 117.90799713134766,-148.9290008544922 114.70600128173828,-146.2949981689453 C108.59500122070312,-141.26699829101562 101.74099731445312,-137.14500427246094 94.43499755859375,-134.10400390625 C91.38400268554688,-132.83399963378906 87.52999877929688,-131.86900329589844 85.0530014038086,-134.0570068359375 C81.65699768066406,-137.05599975585938 84.09500122070312,-142.66299438476562 87.06500244140625,-146.08399963378906 C98.8030014038086,-159.60400390625 116.91100311279297,-167.34100341796875 134.7949981689453,-166.4759979248047 C139.40199279785156,-166.2530059814453 144.58299255371094,-165.10699462890625 146.93699645996094,-161.13999938964844 C150.60800170898438,-154.95199584960938 144.4770050048828,-147.1929931640625 139.13699340820312,-142.37100219726562"></path></g></g><g transform="matrix(1,0,0,1,626,250)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:25" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M139.54400634765625,-142.73199462890625 C137.2550048828125,-140.6649932861328 134.9530029296875,-138.61199951171875 132.63900756835938,-136.57200622558594 C117.92500305175781,-123.60399627685547 102.71600341796875,-111.1969985961914 87.05500030517578,-99.38899993896484 C69.32099914550781,-86.01799774169922 50.066001892089844,-72.23300170898438 42.055999755859375,-51.516998291015625 C38.4640007019043,-42.22800064086914 37.82899856567383,-30.65399932861328 44.500999450683594,-23.260000228881836 C49.255001068115234,-17.990999221801758 56.63399887084961,-16.02400016784668 63.66699981689453,-15.076000213623047 C76.33599853515625,-13.369000434875488 89.33599853515625,-14.16100025177002 101.7040023803711,-17.393999099731445"></path></g></g><g transform="matrix(1,0,0,1,626,250.00001525878906)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:26" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M449.4209899902344,199.72300720214844"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:27" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M413.9410095214844,221.5229949951172 C412.79400634765625,224.52499389648438 411.677001953125,227.58599853515625 410.6260070800781,230.7830047607422 C407.9679870605469,232.84300231933594 406.468994140625,236.3090057373047 406.78900146484375,239.65699768066406 C408.5469970703125,237.6790008544922 412.9840087890625,238.16299438476562 412.9840087890625,233.8990020751953"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:28" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M435.1929931640625,179.9080047607422 C431.3699951171875,185.9720001220703 427.77099609375,192.17799377441406 424.031005859375,199.40699768066406"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:29" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M447.0379943847656,195.6580047607422 C438.447998046875,194.92999267578125 430.77801513671875,196.76199340820312 429.0690002441406,197.17999267578125 C427.0090026855469,197.6840057373047 424.87200927734375,198.677001953125 423.22100830078125,200.0070037841797 C419.13299560546875,203.2989959716797 416.87799072265625,206.9929962158203 414.57000732421875,211.22900390625 C412.9639892578125,214.177001953125 409.9259948730469,220.53500366210938 413.1600036621094,221.43499755859375 C416.81201171875,222.4510040283203 419.8089904785156,214.6909942626953 424.7820129394531,211.15899658203125 C424.7820129394531,211.15899658203125 424.5719909667969,215.0749969482422 428.2929992675781,216.23199462890625 C431.8389892578125,217.3350067138672 438.4079895019531,217.87100219726562 442.4670104980469,216.5590057373047 C450.22601318359375,214.05099487304688 457.38800048828125,207.8520050048828 457.38800048828125,207.8520050048828"></path></g></g><g transform="matrix(1,0,0,1,626,250)" opacity="0.00002081452515639626" style="display: none;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:30" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M197.2830047607422,-13.074999809265137 C215.37399291992188,-2.3440001010894775 238.55999755859375,-6.090000152587891 258.24200439453125,-13.51099967956543 C277.92401123046875,-20.93199920654297 296.6730041503906,-31.74799919128418 317.510009765625,-34.62200164794922"></path></g></g><g transform="matrix(1,0,0,1,626,250)" opacity="0.00002081452515639626" style="display: none;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path pathLength="1" style="--i:31" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="1" d=" M469.0719909667969,-14.215999603271484 C487.98699951171875,-17.90399932861328 502.6820068359375,-16.993999481201172 515.1129760742188,-10.420999526977539 C527.5440063476562,-3.8480000495910645 536.3670043945312,9.904000282287598 535.35302734375,23.929000854492188 C534.5960083007812,34.40299987792969 528.7420043945312,43.91699981689453 521.5120239257812,51.53300094604492 C487.7900085449219,87.05599975585938 429.0559997558594,85.38400268554688 391.06201171875,116.2959976196289 C384.9010009765625,121.30899810791016 378.9219970703125,129.1909942626953 381.9930114746094,136.51600646972656 C384.6159973144531,142.77499389648438 392.5429992675781,144.87100219726562 399.3179931640625,144.48300170898438 C410.5369873046875,143.83999633789062 431.9010009765625,135.63600158691406 428.7080078125,129.9080047607422 C426.5480041503906,126.03299713134766 412.9469909667969,128.7169952392578 405.7489929199219,132.31300354003906 C398.56201171875,135.9040069580078 388.8630065917969,142.05099487304688 389.885986328125,149.10499572753906 C391.03900146484375,157.05599975585938 413.12200927734375,157.57699584960938 405.1000061035156,158.02000427246094 C395.3450012207031,158.5590057373047 378.1210021972656,171.77499389648438 379.41400146484375,188.7239990234375 C380.1050109863281,197.78399658203125 388.77398681640625,197.72300720214844 388.77398681640625,197.72300720214844"></path></g></g></g>
+          </svg>
+        </div>
+        <div class="about-list">
+          <article class="about-row reveal">
+            <div class="about-key"><h3>设计</h3><span>DESIGN</span></div>
+            <p>从人的行为与情绪出发，让空间、光线与材质成为可感受的场景。<span class="about-en" lang="en">Starting from human behavior and emotion, shaping space, light and material into scenes you can feel.</span></p>
+          </article>
+          <article class="about-row reveal">
+            <div class="about-key"><h3>策划</h3><span>PLANNING</span></div>
+            <p>先梳理目的与叙事，再决定形式——让每一处设计都有清晰的意图。<span class="about-en" lang="en">Clarify the purpose and the narrative first, then decide the form — so every design decision carries a clear intent.</span></p>
+          </article>
+          <article class="about-row reveal">
+            <div class="about-key"><h3>叙事</h3><span>NARRATIVE</span></div>
+            <p>在组织活动与现场协作中，把“为人而设计”变成真实发生的体验。<span class="about-en" lang="en">Through event planning and on-site collaboration, turning "design for people" into experiences that truly happen.</span></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="chapter-section" aria-label="关于我入口">
+        <a class="chapter-card chapter-dark reveal" href="#about-overlay" data-about-open aria-label="进入关于我页面">
+          <div class="chapter-copy"><span>CHAPTER 1</span><h2>认识我</h2><p>About Me</p></div>
+          <svg class="chapter-art" viewBox="0 0 709 474" fill="none" aria-hidden="true">
+            <path d="M425.441 323.074C428.579 328.844 431.616 334.816 434.552 341.092C439.411 344.028 442.65 349.494 442.751 355.162C439.411 352.227 432.122 353.948 431.211 346.761"/>
+            <path d="M383.127 261.022C391.326 271.044 399.019 281.369 407.32 293.617"/>
+            <path d="M368.449 286.632C393.857 282.482 419.973 296.553 433.74 318.316C434.448 319.531 436.878 324.187 435.562 325.908C431.513 331.577 421.491 317.81 419.771 319.43C414.709 324.288 414.001 335.221 407.117 335.727C400.538 336.233 395.072 330.969 390.111 326.617C383.734 320.948 374.725 312.243 368.449 313.255"/>
+            <path d="M5.35645 328.54H183.109"/>
+            <path d="M549.14 328.54H711"/>
+            <path d="M317.333 158.278C317.333 158.278 341.526 182.673 356.305 191.379C372.097 181.459 400.035 157.772 400.035 157.772"/>
+            <path d="M306.804 156.963C266.719 160.303 204.161 235.21 178.248 293.415C175.515 299.488 172.984 305.865 173.186 312.445C173.288 319.126 176.831 326.111 183.005 328.439"/>
+            <path d="M549.949 120.116C555.517 111.613 561.084 107.463 566.854 103.819C570.802 101.288 576.268 100.074 576.572 104.73C576.572 104.73 584.568 100.782 589.022 102.908C597.627 106.957 591.958 114.347 591.958 114.347C591.958 114.347 597.626 112.727 598.031 116.573C598.538 120.319 592.869 124.773 589.933 127.81C571.611 147.549 574.648 149.371 574.648 149.371"/>
+            <path d="M532.839 156.456C532.839 156.456 530.309 146.536 533.953 133.579C537.597 120.622 543.367 105.236 549.744 109.69C554.906 113.233 545.695 124.975 549.946 129.631"/>
+            <path d="M408.536 156.254C431.717 157.064 448.116 171.742 462.591 187.229C477.066 202.717 487.897 221.14 500.449 237.842C509.661 207.98 520.087 179.738 532.74 156.456"/>
+            <path d="M546.402 160.809C555.108 160.91 563.813 161.113 572.923 160.91C571.607 206.158 569.178 266.387 549.135 328.54"/>
+            <path d="M209.522 288.86C221.568 277.522 238.776 273.575 255.276 273.372C271.776 273.17 288.073 276.51 304.573 277.826C325.02 279.446 345.67 281.065 365.713 276.51C369.357 291.694 370.066 304.55 367.738 320.037"/>
+            <path d="M367.738 320.138C340.913 335.727 289.288 337.043 289.288 337.043"/>
+            <path d="M314.798 91.8743C309.838 76.488 307.004 60.0895 309.838 44.1971C312.774 28.3047 322.188 13.0196 336.764 6.13624C352.15 -1.152 370.978 -0.747102 385.656 7.75585C399.625 15.7527 405.496 31.3414 407.318 44.1971C410.456 66.3655 404.889 87.0155 395.475 107.261"/>
+            <path d="M323.603 117.788C329.778 131.15 342.33 142.791 357.514 141.88C367.434 141.273 380.492 133.883 387.375 121.939"/>
+            <path d="M276.535 59.0771C281.495 66.8715 291.011 70.8193 300.222 71.2242C309.434 71.6291 324.415 68.7948 333.222 66.1629C348.81 61.4053 358.427 56.6477 372.7 49.157C383.531 68.5923 410.356 77.1965 430.5 67.6813"/>
+            <path d="M381.105 135.604C381.105 135.604 383.23 151.395 386.672 163.643"/>
+            <path d="M333.225 135.604C333.225 135.604 331.403 150.079 327.961 162.328"/>
+            <path class="trailing-line" d="M444.368 359.616C444.368 359.616 356.707 373.788 446.899 382.594C464.208 384.315 544.379 383.303 548.934 393.729C553.894 405.269 520.996 403.649 513.303 403.649C438.092 403.345 362.477 395.247 287.975 404.864C271.981 406.888 245.359 411.646 238.07 421.364C234.932 425.615 238.273 429.563 243.435 431.992C250.116 435.13 272.285 443.532 250.724 450.213C240.095 453.452 224 452.946 209.626 452.035C189.988 450.82 170.553 447.885 150.915 446.872C15.6777 440.09 1 473.495 1 473.495"/>
+          </svg>
+          <div class="circle-wrap">
+            <span class="circle-link"><svg><use href="#icon-arrow"/></svg></span>
+            <span class="circle-caption" aria-label="Get to know me"><span aria-hidden="true">G</span><span aria-hidden="true">e</span><span aria-hidden="true">t</span><span aria-hidden="true">&nbsp;</span><span aria-hidden="true">t</span><span aria-hidden="true">o</span><span aria-hidden="true">&nbsp;</span><span aria-hidden="true">k</span><span aria-hidden="true">n</span><span aria-hidden="true">o</span><span aria-hidden="true">w</span><span aria-hidden="true">&nbsp;</span><span aria-hidden="true">m</span><span aria-hidden="true">e</span></span>
+          </div>
+        </a>
+      </section>
+
+      <div class="about-overlay" id="about-overlay" aria-hidden="true">
+        <div class="about-shell">
+          <aside class="about-side-label" aria-hidden="true">
+            <span>ABOUT ME</span>
+            <span>01</span>
+          </aside>
+          <section class="about-first-screen">
+          <header class="about-top">ABOUT / 01</header>
+          <section class="about-grid" aria-label="关于我介绍">
+            <div class="about-copy reveal">
+              <p class="kicker">MY NAME</p>
+              <h1>主立红</h1>
+              <figure class="about-portrait">
+                <img src="assets/img/portrait.jpg" alt="主立红的个人照片">
+                <figcaption><span>ME, OFF DUTY.</span><span>SHANDONG / CN</span></figcaption>
+              </figure>
+            </div>
+            <div class="about-illustration reveal" aria-hidden="true">
+            <svg viewBox="0 0 709 474" fill="none" aria-hidden="true" focusable="false">
+              <defs>
+                <!-- 打开浮层时以笔尖为圆心向外扩散，线条像墨迹一样从笔尖漫开 -->
+                <clipPath id="aboutInkClip" clipPathUnits="userSpaceOnUse">
+                  <circle cx="444.4" cy="359.6" r="0"/>
+                </clipPath>
+              </defs>
+              <g clip-path="url(#aboutInkClip)">
+                <path pathLength="1" style="--i:0" d="M425.441 323.074C428.579 328.844 431.616 334.816 434.552 341.092C439.411 344.028 442.65 349.494 442.751 355.162C439.411 352.227 432.122 353.948 431.211 346.761"/>
+                <path pathLength="1" style="--i:1" d="M383.127 261.022C391.326 271.044 399.019 281.369 407.32 293.617"/>
+                <path pathLength="1" style="--i:2" d="M368.449 286.632C393.857 282.482 419.973 296.553 433.74 318.316C434.448 319.531 436.878 324.187 435.562 325.908C431.513 331.577 421.491 317.81 419.771 319.43C414.709 324.288 414.001 335.221 407.117 335.727C400.538 336.233 395.072 330.969 390.111 326.617C383.734 320.948 374.725 312.243 368.449 313.255"/>
+                <path pathLength="1" style="--i:3" d="M5.35645 328.54H183.109"/>
+                <path pathLength="1" style="--i:4" d="M549.14 328.54H711"/>
+                <path pathLength="1" style="--i:5" d="M317.333 158.278C317.333 158.278 341.526 182.673 356.305 191.379C372.097 181.459 400.035 157.772 400.035 157.772"/>
+                <path pathLength="1" style="--i:6" d="M306.804 156.963C266.719 160.303 204.161 235.21 178.248 293.415C175.515 299.488 172.984 305.865 173.186 312.445C173.288 319.126 176.831 326.111 183.005 328.439"/>
+                <path pathLength="1" style="--i:7" d="M549.949 120.116C555.517 111.613 561.084 107.463 566.854 103.819C570.802 101.288 576.268 100.074 576.572 104.73C576.572 104.73 584.568 100.782 589.022 102.908C597.627 106.957 591.958 114.347 591.958 114.347C591.958 114.347 597.626 112.727 598.031 116.573C598.538 120.319 592.869 124.773 589.933 127.81C571.611 147.549 574.648 149.371 574.648 149.371"/>
+                <path pathLength="1" style="--i:8" d="M532.839 156.456C532.839 156.456 530.309 146.536 533.953 133.579C537.597 120.622 543.367 105.236 549.744 109.69C554.906 113.233 545.695 124.975 549.946 129.631"/>
+                <path pathLength="1" style="--i:9" d="M408.536 156.254C431.717 157.064 448.116 171.742 462.591 187.229C477.066 202.717 487.897 221.14 500.449 237.842C509.661 207.98 520.087 179.738 532.74 156.456"/>
+                <path pathLength="1" style="--i:10" d="M546.402 160.809C555.108 160.91 563.813 161.113 572.923 160.91C571.607 206.158 569.178 266.387 549.135 328.54"/>
+                <path pathLength="1" style="--i:11" d="M209.522 288.86C221.568 277.522 238.776 273.575 255.276 273.372C271.776 273.17 288.073 276.51 304.573 277.826C325.02 279.446 345.67 281.065 365.713 276.51C369.357 291.694 370.066 304.55 367.738 320.037"/>
+                <path pathLength="1" style="--i:12" d="M367.738 320.138C340.913 335.727 289.288 337.043 289.288 337.043"/>
+                <path pathLength="1" style="--i:13" d="M314.798 91.8743C309.838 76.488 307.004 60.0895 309.838 44.1971C312.774 28.3047 322.188 13.0196 336.764 6.13624C352.15 -1.152 370.978 -0.747102 385.656 7.75585C399.625 15.7527 405.496 31.3414 407.318 44.1971C410.456 66.3655 404.889 87.0155 395.475 107.261"/>
+                <path pathLength="1" style="--i:14" d="M323.603 117.788C329.778 131.15 342.33 142.791 357.514 141.88C367.434 141.273 380.492 133.883 387.375 121.939"/>
+                <path pathLength="1" style="--i:15" d="M276.535 59.0771C281.495 66.8715 291.011 70.8193 300.222 71.2242C309.434 71.6291 324.415 68.7948 333.222 66.1629C348.81 61.4053 358.427 56.6477 372.7 49.157C383.531 68.5923 410.356 77.1965 430.5 67.6813"/>
+                <path pathLength="1" style="--i:16" d="M381.105 135.604C381.105 135.604 383.23 151.395 386.672 163.643"/>
+                <path pathLength="1" style="--i:17" d="M333.225 135.604C333.225 135.604 331.403 150.079 327.961 162.328"/>
+                <path class="trailing-line" pathLength="1" style="--i:18" d="M444.368 359.616C444.368 359.616 356.707 373.788 446.899 382.594C464.208 384.315 544.379 383.303 548.934 393.729C553.894 405.269 520.996 403.649 513.303 403.649C438.092 403.345 362.477 395.247 287.975 404.864C271.981 406.888 245.359 411.646 238.07 421.364C234.932 425.615 238.273 429.563 243.435 431.992C250.116 435.13 272.285 443.532 250.724 450.213C240.095 453.452 224 452.946 209.626 452.035C189.988 450.82 170.553 447.885 150.915 446.872C15.6777 440.09 1 473.495 1 473.495"/>
+              </g>
+            </svg>
+        </div>
+          </section>
+          </section>
+          <section class="about-list" aria-label="关于我内容">
+            <article class="about-row reveal" tabindex="0">
+              <div class="about-key"><span>01 / EXECUTION</span><h3>执行力与抗压</h3></div>
+              <p>拥有丰富社会实践经历，具备奉献精神，习惯多线程工作模式，能在高压下保持高效输出，确保任务按质交付。<span class="about-en" lang="en">With extensive hands-on experience, a strong work ethic, and a habit of managing multiple threads, I maintain efficient output under pressure and deliver tasks on time and to a high standard.</span></p>
+            </article>
+            <article class="about-row reveal" tabindex="0">
+              <div class="about-key"><span>02 / RESPONSIBILITY</span><h3>责任心强</h3></div>
+              <p>多次担任小组组长，有出色的组织协调与资源整合能力，服务意识与责任感强。<span class="about-en" lang="en">Having led teams on multiple occasions, I bring strong organizational and resource-integration skills, along with a keen sense of service and responsibility.</span></p>
+            </article>
+            <article class="about-row reveal" tabindex="0">
+              <div class="about-key"><span>03 / OFFICE SKILLS</span><h3>办公技能</h3></div>
+              <p>精通 Office 软件，擅长 PPT 方案制作与美化，具备扎实的文档撰写与数据整理能力。<span class="about-en" lang="en">Proficient in Office software and skilled at crafting and polishing PPT presentations, with solid capabilities in document writing and data organization.</span></p>
+            </article>
+            <article class="about-row reveal" tabindex="0">
+              <div class="about-key"><span>04 / SOLID MAJOR</span><h3>专业扎实</h3></div>
+              <p>环境设计专业应届生，理论基础扎实，熟练掌握设计软件，通晓从方案到施工图的全流程，立志深耕室内设计领域。<span class="about-en" lang="en">A fresh graduate in environmental design with a solid theoretical foundation, proficient in design software, and familiar with the full workflow from concept to construction drawings—committed to growing in interior design.</span></p>
+            </article>
+          </section>
+          <section class="about-works reveal" aria-labelledby="about-works-title">
+            <div class="about-works-card">
+              <div class="about-works-copy">
+                <span>CHAPTER 2</span>
+                <h2 id="about-works-title">空间作品</h2>
+                <p class="about-works-en">Selected Works</p>
+              </div>
+              <span class="about-works-art" aria-hidden="true"></span>
+              <a class="about-works-link" href="#works" data-works-jump aria-label="查看空间作品目录">
+                <span class="about-works-ring" aria-hidden="true"><svg><use href="#icon-arrow"/></svg></span>
+                <span class="about-works-label" data-split aria-hidden="true">View Details</span>
+              </a>
+            </div>
+          </section>
+          <footer class="about-footer">
+            <span>ABOUT ME / 01</span>
+            <span>PORTFOLIO 2026</span>
+          </footer>
         </div>
       </div>
-    </section>
 
-    <section class="section campus-section" id="campus" aria-labelledby="campus-title">
-      <div class="section-shell">
+      <section class="workflow-section" id="workflow" aria-labelledby="workflow-title">
+        <div class="section-label" aria-hidden="true">WORKFLOW</div>
         <header class="section-heading reveal">
-          <div class="section-number">06 / 07</div>
-          <div>
-            <p class="eyebrow">CAMPUS EXPERIENCE</p>
-            <h2 id="campus-title">在校经历<span class="pink-period">.</span></h2>
-          </div>
-          <p class="section-note">PLAN · EXECUTE<br>REVIEW.</p>
+          <p class="eyebrow">FROM IDEA TO SPATIAL NARRATIVE</p>
+          <h2 id="workflow-title">从想法到落地<br>的空间叙事</h2>
         </header>
+        <div class="workflow-grid">
+          <article class="workflow-step reveal">
+            <div class="step-line"><span>STEP 1</span><svg><use href="#icon-arrow"/></svg></div>
+            <h3>观察 <small>OBSERVE</small></h3>
+            <img class="step-icon" src="assets/img/step-compass.png" alt="" draggable="false">
+            <p>从人的行为、情绪与场地条件出发，找到真实的需求。</p>
+          </article>
+          <article class="workflow-step reveal">
+            <div class="step-line"><span>STEP 2</span><svg><use href="#icon-arrow"/></svg></div>
+            <h3>策划 <small>PLAN</small></h3>
+            <img class="step-icon" src="assets/img/step-chat.png" alt="" draggable="false">
+            <p>梳理目的与叙事，在文化线索与使用体验之间建立空间逻辑。</p>
+          </article>
+          <article class="workflow-step reveal">
+            <div class="step-line"><span>STEP 3</span><svg><use href="#icon-arrow"/></svg></div>
+            <h3>建构 <small>BUILD</small></h3>
+            <img class="step-icon" src="assets/img/step-doc.png" alt="" draggable="false">
+            <p>用图纸、模型与可视化，把想法变成可沟通、可评估的方案。</p>
+          </article>
+          <article class="workflow-step reveal">
+            <div class="step-line"><span>STEP 4</span><svg><use href="#icon-arrow"/></svg></div>
+            <h3>验证 <small>REFINE</small></h3>
+            <img class="step-icon" src="assets/img/step-plane.png" alt="" draggable="false">
+            <p>结合预算、工艺与现场反馈持续优化，让设计不止于效果图。</p>
+          </article>
+        </div>
+      </section>
 
-        <div class="education-banner reveal">
-          <div class="education-monogram" aria-hidden="true">HUC</div>
-          <div>
-            <p>2022 — 2026</p>
-            <h3>哈尔滨商业大学</h3>
-            <span>设计艺术学院 · 环境设计 · 本科（全日制）</span>
-            <small>主修课程：平面制图技术软件（86）/ 建筑装饰材料构造与施工工艺（90）/ 设计心理学（91）/ 图像处理技术软件（90）</small>
+      <section class="works-section" id="works" aria-labelledby="works-title">
+        <div class="section-label" aria-hidden="true">SELECTED WORKS</div>
+        <header class="section-heading section-heading-split reveal">
+          <div><p class="eyebrow">02 / SELECTED WORKS · 2025—2026</p><h2 id="works-title">空间作品</h2></div>
+          <p>从餐饮、办公到非遗展厅与居住空间，<br>以功能为骨，以人的体验为线索。</p>
+        </header>
+        <figure class="works-emblem reveal" aria-hidden="true">
+          <svg viewBox="0 0 807 1080" fill="none" preserveAspectRatio="xMidYMid meet">
+            <image href="assets/img/works-outline.png" x="0" y="0" width="807" height="1080"/>
+            <rect x="194" y="464" width="266" height="94" fill="#f6f6f4"/>
+            <text class="works-emblem-text" x="212" y="527" text-anchor="start">WORKS</text>
+          </svg>
+        </figure>
+        <div class="work-list" id="work-grid"></div>
+        <div class="work-preview" id="work-preview" aria-hidden="true">
+          <div class="work-preview-frame"><img id="work-preview-img" alt=""></div>
+          <div class="work-preview-caption"><span id="work-preview-title"></span><span id="work-preview-number"></span></div>
+        </div>
+      </section>
+
+      <section class="creative-section" id="creative" aria-labelledby="creative-figure-title">
+        <div class="gallery-feature reveal" aria-hidden="true">
+          <span>平面与影像</span>
+          <strong>像</strong>
+          <i></i>
+        </div>
+        <div class="gallery-grid reveal" id="gallery-track"></div>
+      </section>
+
+      <section class="creative-section creative-section-secondary" id="creative-figure" aria-labelledby="creative-figure-title">
+        <div class="creative-hero reveal">
+          <div class="creative-hero-copy">
+            <span class="creative-chapter">CHAPTER 4</span>
+            <h2 id="creative-figure-title">实践经历</h2>
+            <p>PRACTICE EXPERIENCE</p>
           </div>
-          <div class="education-score"><strong>84<small>/100</small></strong><span>学业成绩 · 前 30%</span></div>
-          <div class="education-skills"><span>制图 86</span><span>构造 90</span><span>心理 91</span><span>图像 90</span></div>
+          <img class="creative-hero-art" src="assets/img/creative-portrait-art.png" alt="" draggable="false">
+          <div class="circle-wrap creative-circle-wrap circle-down">
+            <a class="circle-link" href="#experience" aria-label="前往实践经历"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <span class="creative-caption" data-split>View Details</span>
+          </div>
         </div>
+      </section>
 
-        <div class="campus-grid campus-grid-detailed">
-          <article class="campus-card reveal">
-            <div class="campus-card-top"><span>2025.04 — 2025.05</span><span>01</span></div>
-            <p class="campus-role">课程设计 · 项目组长</p>
-            <h3>白族非遗文化展馆</h3>
-            <ul class="campus-list">
-              <li>方案统筹：带领 3 人小组完成展馆全流程设计，产出 2000+ ㎡完整展陈方案，涵盖 7 个功能分区；</li>
-              <li>文化转译：收集分析白族非遗视觉素材与大众认知，提炼 9 个高辨识度文化符号，确立展陈主线；</li>
-              <li>协作交付：协调组内分工与进度，化解风格差异与意见分歧，推动方案按期交付，课程评分 88 分。</li>
-            </ul>
-            <div class="campus-result"><strong>88</strong><span>课程评分 · 7 个功能分区 · 9 个文化符号</span></div>
-          </article>
-
-          <article class="campus-card campus-card-blue reveal">
-            <div class="campus-card-top"><span>2024.04</span><span>02</span></div>
-            <p class="campus-role">校园活动 · 策划设计组长</p>
-            <h3>「艺苑杯」<br>校园十佳歌手大赛</h3>
-            <ul class="campus-list">
-              <li>项目统筹：主导设计艺术学院“艺苑杯”十佳歌手大赛，独立负责整体方案策划与现场总控，确保活动全流程安全有序推进；</li>
-              <li>宣发引流：搭建“主视觉海报 + 社群互动”立体宣发矩阵，联动班级群与线下宣传，推动活动话题在校园持续发酵；</li>
-              <li>活动效果：活动报名覆盖率达学院在校生 5% 以上。</li>
-              
-            </ul>
-            <div class="campus-result"><strong>5%+</strong><span>活动报名覆盖率 · 学院在校生</span></div>
-          </article>
-
-          <article class="campus-card campus-card-orange reveal">
-            <div class="campus-card-top"><span>志愿者服务</span><span>03</span></div>
-            <p class="campus-role">现场执行 · 秩序维护</p>
-            <h3>志愿者服务</h3>
-            <ul class="campus-list">
-              <li>现场执行：负责单日 300+ 人次的现场检测与登记工作，在高强度人流压力下保持零失误。</li>
-              <li>秩序维护：协助现场人流疏导与突发情况处理，有效降低拥堵风险，保障现场秩序井然。</li>
-            </ul>
-            <div class="campus-result"><strong>300+</strong><span>单日服务人次</span></div>
-          </article>
-
-          <article class="campus-card campus-card-green reveal">
-            <div class="campus-card-top"><span>院学生会</span><span>04</span></div>
-            <p class="campus-role">文艺部部长</p>
-            <h3>院学生会干部</h3>
-            <ul class="campus-list">
-              <li>统筹与策划：任文艺部部长，带 6 人团队统筹院级赛事 10+ 项，主笔方案撰写与赛制规划，牵头选手招募及场地、评委、经费等资源对接，推动全流程落地。</li>
-              <li>现场执行与复盘：担任决赛现场总负责人，主持流程推进与突发状况处置；赛后组织数据复盘。</li>
-            </ul>
-            <div class="campus-result"><strong>10+</strong><span>任职期间统筹赛事 / 项</span></div>
-          </article>
+      <section class="experience-section" id="experience" aria-labelledby="experience-title">
+        <div class="section-label" aria-hidden="true">EXPERIENCE</div>
+        <header class="section-heading section-heading-split reveal">
+          <div><h2 id="experience-title">把图纸放进真实现场，<br>也把反馈带回设计。</h2></div>
+          <p>实践让我理解，设计不仅关于创意，<br>也关于沟通、执行与持续复盘。</p>
+        </header>
+        <div class="experience-toolbar reveal">
+          <div class="experience-tabs" role="group" aria-label="筛选经历">
+            <button class="active" type="button" data-filter="all" aria-pressed="true">全部 / ALL</button>
+            <button type="button" data-filter="internship" aria-pressed="false">实习 / INTERNSHIP</button>
+            <button type="button" data-filter="campus" aria-pressed="false">校园 / CAMPUS</button>
+          </div>
+          <span>CLICK TO READ MORE +</span>
         </div>
+        <div class="experience-grid" id="experience-grid"></div>
+        <div class="education-note reveal">
+          <span>HUC / 2022—2026</span>
+          <div><strong>哈尔滨商业大学 · 设计艺术学院</strong><p>环境设计 · 本科（全日制） / 学业成绩 84/100 · 前 30%</p></div>
+          <p>主修课程：平面制图技术软件（86）/ 建筑装饰材料构造与施工工艺（90）/ 设计心理学（91）/ 图像处理技术软件（90）</p>
+        </div>
+      </section>
       </div>
-    </section>
+    </main>
 
-    <footer class="contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="section-shell">
-        <div class="contact-top reveal">
-          <p class="eyebrow">07 / 07 · GET IN TOUCH</p>
+    <footer class="site-footer" id="contact">
+      <div class="footer-cta">
+        <div class="footer-wordmark" aria-hidden="true">ZHU LIHONG</div>
+        <div class="footer-message reveal">
+          <p>SPACE · PEOPLE · STORIES</p>
+          <h2>让下一个好想法，<br>在空间里发生。</h2>
           <span>THANKS FOR STOPPING BY.</span>
         </div>
-        <h2 id="contact-title" class="contact-title reveal">LET'S CREATE<br><span>SOMETHING GOOD.</span></h2>
-        <a class="contact-mail reveal" href="mailto:2823979989@qq.com">
-          <span>2823979989@qq.com</span><span aria-hidden="true">↗</span>
-        </a>
-        <div class="contact-details reveal">
-          <a href="tel:13805348315"><small>PHONE / WECHAT</small><strong>138 0534 8315</strong></a>
-          <div><small>BASED IN</small><strong>Shandong, China</strong></div>
-          <div><small>STATUS</small><strong>Open to new possibilities</strong></div>
-        </div>
-        <div class="footer-bottom">
-          <a class="brand footer-brand" href="#home"><span class="brand-mark">ZL</span><span>BACK TO TOP ↑</span></a>
-          <p>© 2026 ZHU LIHONG. MADE WITH CURIOSITY & CARE.</p>
-          <span>END / 07</span>
+        <div class="footer-contact reveal">
+          <a href="mailto:2823979989@qq.com"><span>邮件 / EMAIL</span><strong>2823979989@qq.com</strong><svg><use href="#icon-diagonal"/></svg></a>
+          <a href="tel:13805348315"><span>电话 / PHONE</span><strong>138 0534 8315</strong><svg><use href="#icon-diagonal"/></svg></a>
+          <div class="footer-contact-item"><span>微信 / WECHAT</span><strong>Apr26_HONG</strong></div>
+          <p>SHANDONG, CHINA<br>OPEN TO NEW POSSIBILITIES</p>
         </div>
       </div>
+      <div class="footer-sitemap">
+        <a class="footer-logo" href="#home">ZHU LIHONG<span>BACK TO TOP ↑</span></a>
+        <nav aria-label="页脚导航"><a href="#about">关于我 / ABOUT</a><a href="#works">空间作品 / WORKS</a><a href="#creative">平面影像 / CREATIVE</a><a href="#experience">实践经历 / EXPERIENCE</a><a href="mailto:2823979989@qq.com">联系我 / CONTACT</a></nav>
+        <p>© 2026 ZHU LIHONG. MADE WITH CURIOSITY & CARE.</p>
+      </div>
     </footer>
-  </main>
+  </div>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" aria-label="关闭项目详情"><svg><use href="#icon-close"/></svg></button>
+    <div id="project-dialog-content"></div>
+  </dialog>
+  <dialog class="image-dialog" id="image-dialog" aria-label="影像大图预览">
+    <button class="dialog-close" type="button" aria-label="关闭影像预览"><svg><use href="#icon-close"/></svg></button>
+    <img id="image-dialog-img" alt="">
+    <p id="image-dialog-caption"></p>
+  </dialog>
 </body>
 </html>
