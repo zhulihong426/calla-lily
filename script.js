@@ -690,8 +690,9 @@ const navLinks = document.querySelectorAll(".desktop-nav a[data-section]");
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
+    const activeSection = entry.target.id === "workflow" ? "works" : entry.target.id;
     navLinks.forEach((link) => {
-      const active = link.dataset.section === entry.target.id;
+      const active = link.dataset.section === activeSection;
       link.classList.toggle("active", active);
       if (active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
