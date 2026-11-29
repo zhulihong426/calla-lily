@@ -70,12 +70,17 @@ const works = [
     tags: ["沉浸式叙事", "色彩心理学", "剖面与施工图"], fact: "玄黑 → 彩梦", scope: "剖面 / 施工图 / 爆炸图 / 效果图",
     images: [
       { src: "assets/img/work06-section-narrative.png", caption: "空间剖面 · 叙事场景", alt: "玄黑彩梦体验馆空间剖面与叙事场景" },
+      { src: "assets/img/work06-exploded-axonometric.png", caption: "空间爆炸分析 · 三层构造", alt: "玄黑彩梦体验馆三层空间爆炸分析图" },
       { src: "assets/img/work06-first-floor-plan.png", caption: "一层平面布置", alt: "玄黑彩梦体验馆一层平面布置图" },
       { src: "assets/img/work06-second-floor-plan.png", caption: "二层平面布置", alt: "玄黑彩梦体验馆二层平面布置图" },
       { src: "assets/img/work06-master-plan.png", caption: "功能分区总平面", alt: "玄黑彩梦体验馆功能分区总平面图" },
       { src: "assets/img/work06-elevations-01.png", caption: "立面与剖面 · 一", alt: "玄黑彩梦体验馆立面与剖面图一" },
       { src: "assets/img/work06-elevations-02.png", caption: "立面与剖面 · 二", alt: "玄黑彩梦体验馆立面与剖面图二" },
-      { src: "assets/img/work06-ceiling-elevations.png", caption: "顶面反射与立面图", alt: "玄黑彩梦体验馆顶面反射图与立面图" }
+      { src: "assets/img/work06-ceiling-elevations.png", caption: "顶面反射与立面图", alt: "玄黑彩梦体验馆顶面反射图与立面图" },
+      { src: "assets/img/work06-immersive-screen.png", caption: "沉浸影像 · 岩画叙事", alt: "玄黑彩梦体验馆弧形沉浸影像与岩画叙事" },
+      { src: "assets/img/work06-interactive-black.png", caption: "玄黑展区 · 互动展项", alt: "玄黑彩梦体验馆玄黑展区互动展项" },
+      { src: "assets/img/work06-color-hall.png", caption: "彩梦展区 · 儿童观展", alt: "玄黑彩梦体验馆彩梦展区儿童观展场景" },
+      { src: "assets/img/work06-lounge-corridor.png", caption: "休息长廊 · 柔和动线", alt: "玄黑彩梦体验馆休息长廊与柔和动线" }
     ]
   }
 ];
@@ -442,7 +447,7 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
   });
 }, { threshold: .08, rootMargin: "0px 0px -40px" });
 document.querySelectorAll(".reveal").forEach((element) => {
-  if (element.closest(".about-section") || element.closest(".about-overlay .about-list") || element.classList.contains("gallery-feature")) return;
+  if (element.closest(".about-section, .about-overlay") || element.classList.contains("gallery-feature")) return;
   revealObserver.observe(element);
 });
 /* 浮层内的 CHAPTER 2 以浮层自身为滚动容器 */
@@ -660,25 +665,25 @@ updateScrollUI();
     const type = (index = 0) => {
       typingText.textContent = message.slice(0, index);
       if (index < message.length) {
-        setTimeout(() => type(index + 1), 120);
+        setTimeout(() => type(index + 1), 80);
         return;
       }
       heroTitle.classList.add("is-typed");
     };
-    setTimeout(() => type(1), 650);
+    setTimeout(() => type(1), 300);
   }
   /* 首屏入场播完之前锁定滚动，避免提前滑到第二屏、打断入场序列 */
   if (!reduceMotion && !location.hash && window.scrollY < 4) {
     const root = document.documentElement;
     const unlock = () => root.classList.remove("is-scroll-locked");
     root.classList.add("is-scroll-locked");
-    setTimeout(unlock, 3400);
-    setTimeout(unlock, 8000);
+    setTimeout(unlock, 1800);
+    setTimeout(unlock, 5000);
     window.addEventListener("load", () => { if (window.scrollY > 4) unlock(); });
   }
 
-  setTimeout(() => document.body.classList.add("hero-stage-2"), 1800);
-  setTimeout(() => document.body.classList.add("hero-stage-3"), 3100);
+  setTimeout(() => document.body.classList.add("hero-stage-2"), 900);
+  setTimeout(() => document.body.classList.add("hero-stage-3"), 1500);
 })();
 
 const navLinks = document.querySelectorAll(".desktop-nav a[data-section]");

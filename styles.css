@@ -565,18 +565,28 @@ body.hero-stage-3 .scroll-cue { opacity: 1; transform: translate3d(-50%, 0, 0); 
 .project-images[data-project="02"] figure:nth-child(4) { grid-column: 1 / -1; }
 .project-images[data-project="02"] img { object-fit: contain; }
 .project-images[data-project="02"] figure:nth-child(3) img { max-height: 1100px; }
-/* 玄黑 · 彩梦：彩色剖面、总平面与施工图通栏，两层小平面并列 */
+/* 玄黑 · 彩梦：图纸按信息宽度通栏/并列，效果图分成双栏与通栏收尾 */
 .project-images[data-project="06"] figure:nth-child(1),
-.project-images[data-project="06"] figure:nth-child(4),
+.project-images[data-project="06"] figure:nth-child(2),
 .project-images[data-project="06"] figure:nth-child(5),
 .project-images[data-project="06"] figure:nth-child(6),
-.project-images[data-project="06"] figure:nth-child(7) { grid-column: 1 / -1; }
-.project-images[data-project="06"] figure:nth-child(2),
-.project-images[data-project="06"] figure:nth-child(3) { grid-column: auto; }
+.project-images[data-project="06"] figure:nth-child(7),
+.project-images[data-project="06"] figure:nth-child(8),
+.project-images[data-project="06"] figure:nth-child(9),
+.project-images[data-project="06"] figure:nth-child(12) { grid-column: 1 / -1; }
+.project-images[data-project="06"] figure:nth-child(3),
+.project-images[data-project="06"] figure:nth-child(4),
+.project-images[data-project="06"] figure:nth-child(10),
+.project-images[data-project="06"] figure:nth-child(11) { grid-column: auto; }
 .project-images[data-project="06"] img { object-fit: contain; }
-.project-images[data-project="06"] figure:nth-child(4) img { max-height: 760px; }
-.project-images[data-project="06"] figure:nth-child(5) img,
-.project-images[data-project="06"] figure:nth-child(6) img { max-height: 700px; }
+.project-images[data-project="06"] figure:nth-child(2) img { max-height: 1200px; }
+.project-images[data-project="06"] figure:nth-child(5) img { max-height: 760px; }
+.project-images[data-project="06"] figure:nth-child(6) img,
+.project-images[data-project="06"] figure:nth-child(7) img { max-height: 700px; }
+.project-images[data-project="06"] figure:nth-child(9) img { max-height: 620px; }
+.project-images[data-project="06"] figure:nth-child(10) img,
+.project-images[data-project="06"] figure:nth-child(11) img,
+.project-images[data-project="06"] figure:nth-child(12) img { object-fit: cover; }
 .project-images figcaption { margin-top: 8px; color: var(--muted); font-size: 10px; }
 /* 收缩到内容宽度，dialog 才能靠 margin:auto 真正水平+垂直居中；
    只在 [open] 时切 flex，避免覆盖未打开时浏览器默认的 display:none */
@@ -854,14 +864,19 @@ body.hero-stage-3 .scroll-cue { opacity: 1; transform: translate3d(-50%, 0, 0); 
   .project-images[data-project="02"] figure:nth-child(4) { grid-column: auto; }
   .project-images[data-project="02"] figure:nth-child(3) img { max-height: 900px; }
   .project-images[data-project="06"] figure:nth-child(1),
-  .project-images[data-project="06"] figure:nth-child(4),
+  .project-images[data-project="06"] figure:nth-child(2),
   .project-images[data-project="06"] figure:nth-child(5),
   .project-images[data-project="06"] figure:nth-child(6),
-  .project-images[data-project="06"] figure:nth-child(7) { grid-column: auto; }
+  .project-images[data-project="06"] figure:nth-child(7),
+  .project-images[data-project="06"] figure:nth-child(8),
+  .project-images[data-project="06"] figure:nth-child(9),
+  .project-images[data-project="06"] figure:nth-child(12) { grid-column: auto; }
   .project-images[data-project="06"] img,
-  .project-images[data-project="06"] figure:nth-child(4) img,
+  .project-images[data-project="06"] figure:nth-child(2) img,
   .project-images[data-project="06"] figure:nth-child(5) img,
-  .project-images[data-project="06"] figure:nth-child(6) img { max-height: none; }
+  .project-images[data-project="06"] figure:nth-child(6) img,
+  .project-images[data-project="06"] figure:nth-child(7) img,
+  .project-images[data-project="06"] figure:nth-child(9) img { max-height: none; }
 }
 
 @media (hover: none), (max-width: 760px) {
