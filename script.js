@@ -740,11 +740,11 @@ document.querySelectorAll("[data-split]").forEach((element) => {
     event.preventDefault();
     openAbout();
   });
-  /* 认识我里的空间作品入口：先收起浮层，再滚到作品目录 */
+  /* 认识我里的空间作品入口：先收起浮层，落到 WORKFLOW，再由用户继续下滑 */
   overlay.querySelector("[data-works-jump]")?.addEventListener("click", (event) => {
     event.preventDefault();
     closeAbout(false);
-    document.querySelector("#works")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.querySelector("#workflow")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   /* 点击浮层空白（外壳留白区域）关闭 */
   overlay.addEventListener("click", (event) => {
