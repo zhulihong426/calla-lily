@@ -716,14 +716,51 @@ updateScrollUI();
     };
     setTimeout(() => type(1), 300);
   }
-  /* 首屏入场播完之前锁定滚动，避免提前滑到第二屏、打断入场序列 */
-  if (!reduceMotion && !location.hash && window.scrollY < 4) {
-    const root = document.documentElement;
-    const unlock = () => root.classList.remove("is-scroll-locked");
-    root.classList.add("is-scroll-locked");
-    setTimeout(unlock, 1800);
-    setTimeout(unlock, 5000);
-    window.addEventListener("load", () => { if (window.scrollY > 4) unlock(); });
+  /* 首屏加载/入场未完成前强制锁死滚动：拦截滚轮、触摸、方向键与程序化滚动，
+     任何位移都被拉回顶部；只有图片解码、window load、入场动画全部完成后才解锁 */
+  const root = document.documentElement;
+  const heroArt = document.querySelector(".hero-wordmark img");
+  const artReady = heroArt && !heroArt.complete
+    ? new Promise((resolve) => {
+        heroArt.addEventListener("load", resolve, { once: true });
+        heroArt.addEventListener("error", resolve, { once: true });
+      })
+    : Promise.resolve();
+  const loadReady = document.readyState === "complete"
+    ? Promise.resolve()
+    : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+  const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+  /* 入场序列：stage-2 900ms、stage-3 1500ms，书本 transform 1.1s 到约 2600ms 结束 */
+  const staged = new Promise((resolve) => setTimeout(resolve, 2700));
+
+  const pinTop = () => {
+    if (window.scrollY !== 0) window.scrollTo({ top: 0, behavior: "instant" });
+  };
+  const blockScroll = (event) => event.preventDefault();
+  const blockKeys = (event) => {
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " ", "Spacebar"].includes(event.key)) {
+      event.preventDefault();
+    }
+  };
+  const unlock = () => {
+    root.classList.remove("is-scroll-locked");
+    window.removeEventListener("wheel", blockScroll, true);
+    window.removeEventListener("touchmove", blockScroll, true);
+    window.removeEventListener("keydown", blockKeys, true);
+    window.removeEventListener("scroll", pinTop, true);
+  };
+  const skipLock = reduceMotion || !!location.hash || window.scrollY > 4;
+  if (skipLock) {
+    unlock();
+  } else {
+    window.addEventListener("wheel", blockScroll, { passive: false, capture: true });
+    window.addEventListener("touchmove", blockScroll, { passive: false, capture: true });
+    window.addEventListener("keydown", blockKeys, true);
+    window.addEventListener("scroll", pinTop, true);
+    pinTop();
+    Promise.all([artReady, loadReady, fontsReady, staged]).then(unlock);
+    /* 兜底：任何一项卡住也不能永久把页面锁死 */
+    setTimeout(unlock, 12000);
   }
 
   setTimeout(() => document.body.classList.add("hero-stage-2"), 900);

@@ -23,8 +23,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; scrollbar-gutter: stable; }
-/* 首屏入场未播完时锁定滚动；预留滚动条槽位，避免锁定时内容宽度跳动 */
-html.is-scroll-locked { overflow: hidden; }
+/* 首屏入场未播完时强制锁定滚动：连 body 一起锁，禁用触摸惯性回弹；
+   预留滚动条槽位，避免锁定时内容宽度跳动 */
+html.is-scroll-locked, html.is-scroll-locked body { overflow: hidden !important; overscroll-behavior: none; }
+html.is-scroll-locked body { touch-action: none; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 16px; line-height: 1.8; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 body.menu-open, body.dialog-open { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
