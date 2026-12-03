@@ -415,12 +415,29 @@ filterButtons.forEach((button) => button.addEventListener("click", () => {
    用 WeakMap 记录每个区块侧标的状态，内容先进入视口时排队等待，只触发一次 */
 const RAIL_LABEL_MS = 1700; /* 竖线 1s + 文字延迟 1s（与竖线同时起算，播完于 1.7s）+ 淡入 .7s */
 const railLabelState = new WeakMap();
+/* 记录每个区块标题开始浮现的时刻：同一区块的内容要等标题淡完再开始 */
+const HEADING_LEAD_MS = 2500; /* WORKFLOW 标题缓慢淡入（2.2s / 位移 2.4s）+ 约 0.1s 间隔，见 styles.css */
+const headingShownAt = new WeakMap();
+function finishRailLabel(state) {
+  if (!state || state.done) return;
+  state.done = true;
+  if (state.fallback) { clearTimeout(state.fallback); state.fallback = 0; }
+  state.queue.splice(0).forEach((callback) => callback());
+}
 function afterRailLabel(section, callback) {
   if (!section || !section.querySelector(".section-label")) { callback(); return; }
   let state = railLabelState.get(section);
   if (!state) { state = { done: false, queue: [] }; railLabelState.set(section, state); }
   if (state.done) { callback(); return; }
   state.queue.push(callback);
+  /* 快速滚动或锚点跳转可能整段越过侧标，此时 IntersectionObserver 不再回调，队列会一直卡住；
+     兜底在侧标动画时长后放行，并补上侧标自身的可见态 */
+  if (!state.fallback) {
+    state.fallback = setTimeout(() => {
+      section.querySelectorAll(".section-label").forEach((label) => label.classList.add("is-visible"));
+      finishRailLabel(state);
+    }, RAIL_LABEL_MS + 300);
+  }
 }
 const railLabelObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach((entry) => {
@@ -431,9 +448,8 @@ const railLabelObserver = new IntersectionObserver((entries, observer) => {
     const section = label.closest("section");
     let state = railLabelState.get(section);
     if (!state) { state = { done: false, queue: [] }; railLabelState.set(section, state); }
-    const finish = () => { state.done = true; state.queue.splice(0).forEach((fn) => fn()); };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finish();
-    else setTimeout(finish, RAIL_LABEL_MS);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finishRailLabel(state);
+    else setTimeout(() => finishRailLabel(state), RAIL_LABEL_MS);
   });
 }, { threshold: .08, rootMargin: "0px 0px -40px" });
 document.querySelectorAll(".section-label").forEach((label) => railLabelObserver.observe(label));
@@ -443,7 +459,17 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
     if (!entry.isIntersecting) return;
     const element = entry.target;
     observer.unobserve(element);
-    afterRailLabel(element.closest("section"), () => element.classList.add("is-visible"));
+    /* 作品区插画不等竖排侧标播完（约 1.7s），进入视口即淡入 */
+    if (element.classList.contains("works-emblem")) {
+      element.classList.add("is-visible");
+      return;
+    }
+    afterRailLabel(element.closest("section"), () => {
+      element.classList.add("is-visible");
+      if (element.classList.contains("section-heading")) {
+        headingShownAt.set(element.closest("section"), performance.now());
+      }
+    });
   });
 }, { threshold: .08, rootMargin: "0px 0px -40px" });
 document.querySelectorAll(".reveal").forEach((element) => {
@@ -467,6 +493,17 @@ if (aboutWorksLabel && aboutOverlayRoot) {
 /* 「关于我」章节：插画先描出 → 标题文字 → 每行中文逐字 → 所有中文完成后三行英文一起淡入 */
 const aboutSection = document.querySelector(".about-section");
 if (aboutSection) {
+  /* 标题前的短竖线：横向贴在贯穿页面的长竖线上（区块左边缘 = --rail-w），
+     纵向与标题顶边对齐；字体加载完或窗口尺寸变化时重算，避免错位 */
+  const aboutBar = aboutSection.querySelector(".about-rail-bar");
+  const aboutHeading = aboutSection.querySelector(".section-heading");
+  const alignAboutBar = () => {
+    if (!aboutBar || !aboutHeading) return;
+    aboutBar.style.top = aboutHeading.offsetTop + "px";
+  };
+  alignAboutBar();
+  window.addEventListener("resize", alignAboutBar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignAboutBar);
   const aboutObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -475,8 +512,11 @@ if (aboutSection) {
       const show = (element) => element && element.classList.add("is-visible");
       /* ① 插画先进入，按笔画顺序描出 */
       show(section.querySelector(".about-illustration"));
-      /* ② 标题文字随后出现 */
-      setTimeout(() => show(section.querySelector(".section-heading")), 1500);
+      /* ② 标题文字随后出现，短竖线与标题同时从上往下生长 1s */
+      setTimeout(() => {
+        show(aboutBar);
+        show(section.querySelector(".section-heading"));
+      }, 1500);
       /* ③ 每行标题随行容器淡入，中文再逐字展开（CSS 延迟 400ms 起） */
       const rowStart = 2100;
       const rowStep = 220;
@@ -512,18 +552,18 @@ if (aboutSection) {
   aboutObserver.observe(aboutSection);
 }
 
-/* 「像」满屏版：进入视口后 竖排标题 → 两个直角 → 大字 */
+/* 「像」满屏版：接近完整滑入视口后 竖排标题 → 两个直角 → 大字，节奏放慢 */
 const galleryFeature = document.querySelector(".gallery-feature");
 if (galleryFeature) {
   const galleryObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       galleryFeature.classList.add("gf-text");
-      setTimeout(() => galleryFeature.classList.add("gf-brackets"), 950);
-      setTimeout(() => galleryFeature.classList.add("gf-char"), 1700);
+      setTimeout(() => galleryFeature.classList.add("gf-brackets"), 1250);
+      setTimeout(() => galleryFeature.classList.add("gf-char"), 2250);
       observer.unobserve(galleryFeature);
     });
-  }, { threshold: .08, rootMargin: "0px 0px -40px" });
+  }, { threshold: .9, rootMargin: "0px" });
   galleryObserver.observe(galleryFeature);
 }
 
@@ -560,12 +600,16 @@ const workflowObserver = new IntersectionObserver((entries, observer) => {
     const offset = Array.prototype.indexOf.call(card.parentElement.children, card) * 120;
     const stages = [["wf-arrow", 0], ["wf-line", 500], ["wf-icon", 1650], ["wf-text", 2500]];
     observer.unobserve(card);
-    /* WORKFLOW 侧标播完后才开始箭头 → 横线 → 图标 → 文字 */
-    afterRailLabel(card.closest("section"), () => {
+    /* 侧标播完 → 标题淡完，卡片才开始：箭头 → 横线 → 图标 → 文字 */
+    const section = card.closest("section");
+    afterRailLabel(section, () => {
       if (reduceMotionFlow) {
         stages.forEach(([name]) => card.classList.add(name));
       } else {
-        stages.forEach(([name, delay]) => setTimeout(() => card.classList.add(name), offset + delay));
+        /* 标题和卡片同时在视口里时，等标题淡完（同一区块的后续卡片不再重复等待） */
+        const shownAt = section ? headingShownAt.get(section) : undefined;
+        const headingWait = shownAt ? Math.max(0, HEADING_LEAD_MS - (performance.now() - shownAt)) : 0;
+        stages.forEach(([name, delay]) => setTimeout(() => card.classList.add(name), headingWait + offset + delay));
       }
     });
   });
